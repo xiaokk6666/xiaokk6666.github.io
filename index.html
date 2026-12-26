@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="description" content="屿间是一处安静的呼吸与专注空间。选择节奏，听着自然的声音，把时间留给自己。" />
+    <title>屿间 — 把世界，调成静音。</title>
+    <link rel="icon" href="./assets/mountain-sanctuary.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="屿间首页">
+          <span class="brand-mark"><img src="./assets/mountain-sanctuary.jpg" alt="" /></span>
+          <span>屿间</span>
+        </a>
+
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-link is-active" type="button" data-nav="breath" aria-current="page">呼吸练习</button>
+          <button class="nav-link" type="button" data-nav="focus">专注计时</button>
+          <button class="nav-link" type="button" data-nav="sounds">声音场景</button>
+        </nav>
+
+        <button class="history-button" id="history-button" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5v-3m0 0h3m-3 0 2.6 2.6a7 7 0 1 1-1.3 8.1M12 7.5V12l3 2" /></svg>
+          <span class="history-label">练习记录</span>
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="intro" aria-labelledby="main-title">
+          <div class="hero-copy">
+            <h1 id="main-title"><span>把世界，</span><span>调成静音。</span></h1>
+            <p>循着呼吸的节奏，慢慢回到此刻。<br />不必去哪，也不必成为谁。</p>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" id="primary-action" type="button">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+              <span>开始呼吸</span>
+            </button>
+            <button class="secondary-action" id="secondary-action" type="button">
+              <span>25 分钟专注</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+            </button>
+          </div>
+
+          <section class="rhythm" aria-labelledby="rhythm-title">
+            <h2 id="rhythm-title">选择呼吸节奏</h2>
+            <div class="rhythm-options" id="rhythm-options" role="group" aria-labelledby="rhythm-title"></div>
+          </section>
+        </section>
+
+        <section class="scene-wrap" aria-label="呼吸练习画面">
+          <div class="scene" id="scene">
+            <img class="scene-art" src="./assets/mountain-sanctuary.jpg" alt="层叠的青山与一轮浅色太阳" fetchpriority="high" />
+            <div class="scene-top">
+              <span id="scene-label">山间 · 清晨</span>
+              <button class="scene-icon-button sound-toggle is-muted" type="button" aria-label="开启环境声" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7l-4 3H5Z" /><path class="sound-wave" d="M15 9.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9" /><path class="mute-line" d="m5 5 14 14" /></svg>
+              </button>
+            </div>
+
+            <div class="breathing-stage" id="breathing-stage">
+              <div class="breath-visual" id="breath-visual">
+                <svg viewBox="0 0 280 280" aria-hidden="true">
+                  <circle class="breath-track" cx="140" cy="140" r="130" />
+                  <circle class="breath-progress" id="breath-progress" cx="140" cy="140" r="130" />
+                  <g class="orbit-dot" id="orbit-dot"><circle cx="140" cy="270" r="5" /></g>
+                </svg>
+              </div>
+              <div class="breath-copy" aria-live="polite">
+                <span id="phase-title">跟随圆环</span>
+                <span id="phase-subtitle">轻轻呼吸</span>
+              </div>
+            </div>
+
+            <div class="session-band">
+              <span class="session-label" id="session-label">本次练习</span>
+              <time class="session-timer" id="session-timer" datetime="PT4M">04:00</time>
+              <div class="duration-stepper" aria-label="练习时长调整">
+                <button id="duration-minus" type="button" aria-label="减少练习时长">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+                </button>
+                <button id="duration-plus" type="button" aria-label="增加练习时长">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="sound-dock" id="sounds" aria-labelledby="sound-title">
+        <div class="sound-heading">
+          <h2 id="sound-title">背景声音</h2>
+          <p>让耳朵也慢下来</p>
+        </div>
+
+        <div class="sound-options" role="group" aria-label="选择环境声音">
+          <button class="sound-option" type="button" data-sound="rain" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 3.5 3.5 0 0 1 17 15H7Z" /><path d="m8 18-1 2m5-2-1 2m5-2-1 2" /></svg>
+            <span>雨落</span>
+          </button>
+          <button class="sound-option is-selected" type="button" data-sound="forest" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-5 6h3l-5 6h5v5h4v-5h5l-5-6h3l-5-6Z" /></svg>
+            <span>山林</span>
+          </button>
+          <button class="sound-option" type="button" data-sound="waves" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2.2 0 2.2 2 4.5 2S9.8 9 12 9s2.3 2 4.5 2S18.8 9 21 9M3 14c2.2 0 2.2 2 4.5 2s2.3-2 4.5-2 2.3 2 4.5 2 2.3-2 4.5-2" /></svg>
+            <span>海浪</span>
+          </button>
+        </div>
+
+        <div class="volume-control">
+          <label class="sr-only" for="volume">环境声音量</label>
+          <input id="volume" type="range" min="0" max="100" value="45" />
+          <button class="volume-button sound-toggle is-muted" type="button" aria-label="开启环境声" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7l-4 3H5Z" /><path class="sound-wave" d="M15 9.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9" /><path class="mute-line" d="m5 5 14 14" /></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="history-dialog" id="history-dialog" aria-labelledby="history-title">
+      <div class="dialog-body">
+        <div class="dialog-header">
+          <div>
+            <h2 id="history-title">练习记录</h2>
+            <p>那些留给自己的时间，都有迹可循。</p>
+          </div>
+          <button class="dialog-close" id="dialog-close" type="button" aria-label="关闭练习记录">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div id="history-content"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
